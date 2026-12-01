@@ -10,6 +10,7 @@
 |---|---|---|---|
 | **v1.1.2** | `YYMC.ipa` | 103.7 MB | https://github.com/mdy114514mdy/yymc-ios/releases/download/v1.1.2/YYMC.ipa |
 | v1.1.2 | 整页（含更新记录） | — | https://github.com/mdy114514mdy/yymc-ios/releases/tag/v1.1.2 |
+| v1.1.1 | `YYMC.ipa`（旧版） | 104.0 MB | https://github.com/mdy114514mdy/yymc-ios/releases/download/v1.1.1/YYMC.ipa |
 | v1.1.0 | `YYMC.ipa`（旧版） | 104.0 MB | https://github.com/mdy114514mdy/yymc-ios/releases/download/v1.1.0/YYMC.ipa |
 
 > ipa 是 **unsigned** 的，安装时必须本机签名（Sideloadly / AltStore / 自己的证书）。
