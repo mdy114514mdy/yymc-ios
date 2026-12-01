@@ -8,8 +8,8 @@
 
 | 版本 | 文件 | 大小 | 直链 |
 |---|---|---|---|
-| **v1.1.1** | `YYMC.ipa` | 104.0 MB | https://github.com/mdy114514mdy/yymc-ios/releases/download/v1.1.1/YYMC.ipa |
-| v1.1.1 | 整页（含更新记录） | — | https://github.com/mdy114514mdy/yymc-ios/releases/tag/v1.1.1 |
+| **v1.1.2** | `YYMC.ipa` | 103.7 MB | https://github.com/mdy114514mdy/yymc-ios/releases/download/v1.1.2/YYMC.ipa |
+| v1.1.2 | 整页（含更新记录） | — | https://github.com/mdy114514mdy/yymc-ios/releases/tag/v1.1.2 |
 | v1.1.0 | `YYMC.ipa`（旧版） | 104.0 MB | https://github.com/mdy114514mdy/yymc-ios/releases/download/v1.1.0/YYMC.ipa |
 
 > ipa 是 **unsigned** 的，安装时必须本机签名（Sideloadly / AltStore / 自己的证书）。
@@ -61,7 +61,8 @@ build.sh                       swiftc 编译 → 组 .app → 打 ipa（根必�
 
 | 版本 | 变化 |
 |---|---|
-| **v1.1.1** | **修区块"永久毒化"**（与桌面/安卓同一修复）；包内游戏本体 50,849,251 B，已含 `poisonStage` / `gaveUp` |
+| **v1.1.2** | **存档导出（双档位）+ 导入恢复玩家**：编辑世界新增「导出存档（.zip）」（原版 26.2 世界，电脑版可直接打开）与「导出·本站（.zip）」（原样备份，导入后缺口由引擎实时生成，和原存档行为一致）；导入原版存档时恢复玩家位置 / 背包 / 血量 / 饥饿 / 经验 / 药水效果；顺带修好「用存档开房间」的方块数据加载失败。包内游戏本体 50,896,595 B。 |
+| v1.1.1 | 修区块"永久毒化"**（与桌面/安卓同一修复）；包内游戏本体 50,849,251 B，已含 `poisonStage` / `gaveUp` |
 | v1.1.0 | 首次发布：设备内回环（静态 + `/rooms/api` 反代 + `/rooms/p2p` WS 隧道），真机验证登录/云存档/开房间 |
 
 ## 六、已知坑
