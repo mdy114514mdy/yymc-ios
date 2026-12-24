@@ -14,6 +14,7 @@ import Security
 private let kOrigin = "https://www.bilibili.com"
 private let kUpHost = "xz.honghemc.cn"
 private let kUpPort: UInt16 = 8443
+private let kReferer = "https://4mhm3sdsmh4v7.doubao.link/app/app_17j9fnmn4mj"
 private let kWsGuid = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 
 // MARK: - 回环服务
@@ -133,7 +134,7 @@ final class LocalServer {
         req.httpMethod = method
         req.timeoutInterval = 30
         req.setValue(kOrigin, forHTTPHeaderField: "Origin")
-        req.setValue(kOrigin + "/", forHTTPHeaderField: "Referer")
+        req.setValue(kReferer, forHTTPHeaderField: "Referer")
         req.setValue("YYMC-iOS", forHTTPHeaderField: "User-Agent")
         if !body.isEmpty {
             req.httpBody = body
