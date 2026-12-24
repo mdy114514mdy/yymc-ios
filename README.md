@@ -2,9 +2,11 @@
 
 App 在本机起一个只绑 `127.0.0.1:8720` 的回环 HTTP 服务，`WKWebView` 从它加载随包内置的 OpusMC；页面是同源 http，`fetch` / Worker / WebAudio 正常工作，不需要 JIT 或越狱。ipa 为 **unsigned**，安装时由 Sideloadly / AltStore / 自己的证书重签。
 
-> **v1.2.0 本地更新包（2026-12-24）**：内嵌最新 mirror `d249524` 的网页版，含 OpusMC 改名、存档双档位导出/导入、用户名登录、PHP 信令 P2P 联机，以及每次启动从 `serverip.txt` 动态读取信令地址。本次在 Windows 上重打包资源并更新 `Info.plist`；原生二进制保持旧 v1.1.2 的同一份（未在本地重编 Swift）。GitHub Release 未更新，仍是旧版。
+> **v1.2.0 已发布（2026-12-24）**：内嵌最新 mirror `d249524` 的网页版，含 OpusMC 改名、存档双档位导出/导入、用户名登录、PHP 信令 P2P 联机，以及每次启动从 `serverip.txt` 动态读取信令地址。本次在 Windows 上重打包资源并更新 `Info.plist`；原生二进制保持旧 v1.1.2 的同一份（未在本地重编 Swift）。
+>
+> 下载：[YYMC.ipa](https://github.com/mdy114514mdy/yymc-ios/releases/download/v1.2.0/YYMC.ipa) · [Release 页面](https://github.com/mdy114514mdy/yymc-ios/releases/tag/v1.2.0)。旧版 v1.1.0–v1.1.2 保留在 Releases。
 
-## 本地产物
+## v1.2.0 产物
 
 | 项 | 值 |
 |---|---|
