@@ -2,18 +2,18 @@
 
 App 在本机起一个只绑 `127.0.0.1:8720` 的回环 HTTP 服务，`WKWebView` 从它加载随包内置的 OpusMC；页面是同源 http，`fetch` / Worker / WebAudio 正常工作，不需要 JIT 或越狱。ipa 为 **unsigned**，安装时由 Sideloadly / AltStore / 自己的证书重签。
 
-> **v1.2.1 已发布（2026-12-25）**：内嵌 mirror `05d69a9`，修复 Cloudflare 抖动下 `poll` 响应丢失导致信令 `peer/signal` 永久丢失、访客报“连接超时：房主的网络可能不通”的问题（seq/ack 保留未确认消息、客户端去重、握手超时 60 秒）。本次仍是 Windows 资源重打包，原生二进制保持旧 v1.1.2 的同一份。
+> **v1.2.2 已发布（2026-12-27）**：内嵌 mirror `fd4ec62` 云存档版，新增存档码 + 密码云存档（联机用户名后向导、世界列表「云端…」面板、每 3 分钟脏检查自动同步、退出到标题同步、P2P 房主同步 / 访客跳过）。本次仍是 Windows 资源重打包，原生二进制保持旧 v1.1.2 的同一份。
 >
-> 下载：[YYMC.ipa](https://github.com/mdy114514mdy/yymc-ios/releases/download/v1.2.1/YYMC.ipa) · [Release 页面](https://github.com/mdy114514mdy/yymc-ios/releases/tag/v1.2.1)。旧版 v1.1.0–v1.2.0 保留在 Releases。
+> 下载：[YYMC.ipa](https://github.com/mdy114514mdy/yymc-ios/releases/download/v1.2.2/YYMC.ipa) · [Release 页面](https://github.com/mdy114514mdy/yymc-ios/releases/tag/v1.2.2)。旧版 v1.1.0–v1.2.1 保留在 Releases。
 
-## v1.2.1 产物
+## v1.2.2 产物
 
 | 项 | 值 |
 |---|---|
 | 文件 | `YYMC.ipa`（主屏幕显示名 `OpusMC`，Bundle ID 仍 `cn.mdy.yymc`，可执行文件仍 `YYMC`） |
-| 版本 | `CFBundleShortVersionString=1.2.1`，`CFBundleVersion=5`，MinimumOSVersion 15.0，横屏全屏 |
-| 大小 | **109,074,332 字节（104.0 MiB）** |
-| SHA-256 | `bbf484552578286cb21595a1953bf1a7fccf11fca6fe9f2cbbaa0b5ee1e5552a` |
+| 版本 | `CFBundleShortVersionString=1.2.2`，`CFBundleVersion=6`，MinimumOSVersion 15.0，横屏全屏 |
+| 大小 | **109,083,698 字节（104.0 MiB）** |
+| SHA-256 | `35ca35063f0e439ca865c38f2dac8d4717ae87734e207c7abed3134ccf9bb103` |
 | 备份 | 旧 v1.1.2 在 `../_tmp/backup-before-mobile-sync-20261224/YYMC-ios-v1.1.2.ipa`，109,061,035 B，SHA-256 `bad95eb9de514103ab2835e53dadec74aefc4982a4597b164977e234af472a7e` |
 
 ## 安装（Windows + Sideloadly）
@@ -22,17 +22,17 @@ App 在本机起一个只绑 `127.0.0.1:8720` 的回环 HTTP 服务，`WKWebView
 2. 免费 Apple ID 签名 7 天到期，重签即可；免费签名重装通常清空沙盒存档。IPA 本身未签名，需在安装时让工具重签全部内容。
 3. 这是资源更新包：**没有在真机或 Xcode 上重新安装复测**，只做了包结构、元数据、内嵌文件逐字节校验。
 
-## v1.2.1 实测
+## v1.2.2 实测
 
 | 项 | 结果 |
 |---|---|
 | 包结构 | 5219 条目，`zipfile.testzip()` 无坏条目，顶层只有 `Payload/`，目录 `Payload/YYMC.app/` |
 | 原生二进制 | `Payload/YYMC.app/YYMC` 201,392 B，SHA-256 `52ea06339274f509…`，与旧 v1.1.2 包内文件**逐字节相同**，Mach-O magic `cffaedfe`；文件权限位保留 |
-| 元数据 | `Info.plist` XML 可被 plistlib 解析：DisplayName/Name=`OpusMC`，Executable=`YYMC`，Bundle ID=`cn.mdy.yymc`，ShortVersion=`1.2.1`，Build=`5` |
+| 元数据 | `Info.plist` XML 可被 plistlib 解析：DisplayName/Name=`OpusMC`，Executable=`YYMC`，Bundle ID=`cn.mdy.yymc`，ShortVersion=`1.2.2`，Build=`6` |
 | 内嵌站点 | 4854 个文件 = 5 个入口/脚本/本体 + **4849 个 m4a**（89.2 MB），逐个与最新桌面包 `site/` 比对，差异 **0** |
-| 游戏本体 | `Payload/YYMC.app/site/game/OpusMC.v6.html` 50,892,607 B，SHA-256 `183e1e7abe40ea2f8c2af3b0dd3628a607d720ea1f72c15fba585b54797bc048`；含 `serverip.txt`、`seq/ack` 可靠轮询去重、握手 60s 超时、`P2PSignalSocket` |
+| 游戏本体 | `Payload/YYMC.app/site/game/OpusMC.v6.html` 50,930,559 B，SHA-256 `8650adb68256ff26d6d5c3bcdc25dfbfc88fab9a537a7afa126f943cb7da5cba`；含云存档向导/云端面板/每3分钟脏检查同步 |
 | 入口/Worker | `site/index.html` 8,572 B，SHA-256 `db3940eb…`，标题 `OpusMC 横屏版`，不注入旧 `rooms=`；`chunk_worker.js` 11,093,031 B，SHA-256 `0a5d9384…` |
-| 打包方式 | `_tmp/repack_ios_ipa.py`：沿用旧 IPA 的条目权限/压缩属性与原生二进制，只替换 `Info.plist` 和 `site/` 下 3 个变化文件（index、游戏本体、worker）；新增 IPA SHA-256 见上表 |
+| 打包方式 | `_tmp/repack_ios_ipa_cloud.py`：沿用旧 IPA 的条目权限/压缩属性与原生二进制，只替换 `Info.plist` 和变化后的 `game/OpusMC.v6.html`；新增 IPA SHA-256 见上表 |
 
 ## 网络口径
 
@@ -57,6 +57,7 @@ bash build.sh
 
 | 版本 | 变化 |
 |---|---|
+| **v1.2.2** | 同步 mirror `fd4ec62` 云存档：存档码+密码、OpusCloudWizard/OpusCloudPanel、每 3 分钟无改动跳过同步、P2P 房主同步/访客跳过；Info 版本 1.2.2/build 6；原生二进制未改 |
 | **v1.2.1** | 同步 mirror `05d69a9` 可靠信令：poll seq/ack 保留未确认消息、按 seq 去重、握手超时 60s；Info 版本 1.2.1/build 5；原生二进制未改 |
 | **v1.2.0** | 重打包最新 mirror `d249524`：OpusMC 品牌、涂蜡铜门图标修复、用户名登录、PHP P2P + `serverip.txt` 动态信令、Cloudflare 重试；显示名改 OpusMC；`Info.plist` 版本 1.2.0/build 4；原生二进制未改 |
 | v1.1.2 | 旧版：存档导出双档位 + 导入恢复玩家，内嵌改名前旧游戏（50,873,982 B，无新 P2P/动态指针） |
